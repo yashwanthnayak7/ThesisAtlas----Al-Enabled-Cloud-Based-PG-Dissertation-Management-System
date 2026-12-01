@@ -1,0 +1,663 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables (Design Tokens) ─────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #E9EEF2;
+  --bg-2: #DEE5EB;
+  --surface: #FFFFFF;
+  --surface-2: #F3F6F8;
+  --surface-glass: rgba(255,255,255,0.65);
+  --text: #16233A;
+  --muted: #5B6B7C;
+  --border: #C9D2DC;
+  --gold: #A9791F;
+  --gold-soft: #EFE1BE;
+  --teal: #0E8074;
+  --teal-soft: #D6EFEA;
+  --coral: #B14B3A;
+  --coral-soft: #F6DFDA;
+  --green: #3C8A5C;
+  --green-soft: #DCEFE1;
+  --purple: #6C5CE7;
+  --purple-soft: #E8E4FA;
+  --shadow: 0 1px 2px rgba(22,35,58,.06), 0 8px 24px rgba(22,35,58,.08);
+  --shadow-lg: 0 4px 12px rgba(22,35,58,.08), 0 16px 48px rgba(22,35,58,.12);
+  --glow-gold: 0 0 30px rgba(169,121,31,0.15);
+  --glow-teal: 0 0 30px rgba(14,128,116,0.15);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0F1B2D;
+  --bg-2: #0B1420;
+  --surface: #16233A;
+  --surface-2: #1B2A44;
+  --surface-glass: rgba(22,35,58,0.65);
+  --text: #EDEAE2;
+  --muted: #9FB0C3;
+  --border: #263B58;
+  --gold: #D9B44A;
+  --gold-soft: #3A311A;
+  --teal: #55D6C8;
+  --teal-soft: #12312F;
+  --coral: #E2836F;
+  --coral-soft: #3A2420;
+  --green: #6FCB93;
+  --green-soft: #163325;
+  --purple: #A29BFE;
+  --purple-soft: #1E1A3A;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.35);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,.4), 0 20px 60px rgba(0,0,0,.5);
+  --glow-gold: 0 0 40px rgba(217,180,74,0.15);
+  --glow-teal: 0 0 40px rgba(85,214,200,0.15);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  transition: background 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ─── Utility classes ───────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply rounded-xl border transition-all duration-200;
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .card:hover {
+    transform: translateY(-1px);
+  }
+
+  .card-glass {
+    @apply rounded-xl border transition-all duration-200;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .card-glass:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm transition-all duration-150;
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid transparent;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm transition-all duration-150;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: var(--glow-gold);
+  }
+
+  .btn-approve {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm transition-all duration-150;
+    background: var(--green);
+    color: #08160E;
+    border: 1px solid transparent;
+  }
+
+  .btn-approve:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(60, 138, 92, 0.3);
+  }
+
+  .btn-revise {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm transition-all duration-150;
+    background: var(--coral);
+    color: #2A0F0A;
+    border: 1px solid transparent;
+  }
+
+  .btn-revise:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(177, 75, 58, 0.3);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-teal {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .badge-gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .badge-coral {
+    background: var(--coral-soft);
+    color: var(--coral);
+  }
+
+  .badge-green {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .badge-purple {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-3 rounded-md text-sm transition-all duration-150;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .input-field:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+    box-shadow: var(--glow-gold);
+  }
+
+  .input-field::placeholder {
+    color: var(--muted);
+  }
+
+  /* Status pills */
+  .status-submitted {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .status-under-review {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .status-revision-needed {
+    background: var(--coral-soft);
+    color: var(--coral);
+  }
+  .status-approved {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+}
+
+/* ─── Dropzone ──────────────────────────────────────────────────── */
+.dropzone {
+  @apply flex flex-col items-center gap-1 text-center cursor-pointer p-6 rounded-xl transition-all duration-150;
+  border: 1.5px dashed var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.dropzone:hover,
+.dropzone.drag {
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+}
+
+.dropzone.drag {
+  background: var(--gold-soft);
+}
+
+.dropzone.has-file {
+  border-style: solid;
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--text);
+}
+
+/* ─── Toast overrides ───────────────────────────────────────────── */
+[data-sonner-toaster] {
+  --normal-bg: var(--surface) !important;
+  --normal-text: var(--text) !important;
+  --normal-border: var(--border) !important;
+}
+
+/* ─── Skeleton loading ──────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--border) 37%,
+    var(--surface-2) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ─── Progress ring ─────────────────────────────────────────────── */
+.progress-ring circle {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Notification panel ────────────────────────────────────────── */
+.notification-panel {
+  animation: slideInPanel 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInPanel {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Gradient text utility ─────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Floating particles (landing page) ─────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-5px); }
+  75% { transform: translateY(-25px) translateX(8px); }
+}
+
+.particle {
+  animation: float var(--duration, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ─── Glow effects ──────────────────────────────────────────────── */
+.glow-gold {
+  box-shadow: var(--glow-gold);
+}
+
+.glow-teal {
+  box-shadow: var(--glow-teal);
+}
+
+/* ─── Stat counter animation ────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-number {
+  animation: countUp 0.5s ease-out forwards;
+}
+
+/* ─── Section fade-in on scroll ─────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Plagiarism meter ──────────────────────────────────────────── */
+.plagiarism-meter {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.plagiarism-meter-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Dissertation Lifecycle Visualization ──────────────────────── */
+.lifecycle-viz-container {
+  position: relative;
+  width: 100%;
+  padding: 20px 16px 12px;
+}
+
+.lifecycle-viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Stage indicator card (bottom overlay) */
+.lifecycle-stage-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 8px 8px 4px;
+  border-radius: 10px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.lifecycle-stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.lifecycle-stage-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+  font-family: 'Fraunces', serif;
+}
+
+.lifecycle-stage-count {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+}
+
+/* Lifecycle animations */
+@keyframes lifecycle-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes lifecycle-ring-pulse {
+  0%, 100% { opacity: 0.3; r: 14; }
+  50% { opacity: 0.6; r: 17; }
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .lifecycle-viz-container circle,
+  .lifecycle-viz-container rect {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .stat-number {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ─── Plagiarism Report Modal ───────────────────────────────────────── */
+.plagiarism-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: plagiarism-fade-in 0.2s ease;
+}
+
+@keyframes plagiarism-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.plagiarism-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 1100px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: plagiarism-slide-up 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes plagiarism-slide-up {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.plagiarism-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.plagiarism-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  .plagiarism-modal-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .plagiarism-sources-panel {
+    max-height: 240px;
+    border-left: none !important;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Text panel (left side) */
+.plagiarism-text-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.plagiarism-text-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.plagiarism-text-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Highlight marks */
+.plagiarism-highlight {
+  position: relative;
+  background: var(--hl-bg);
+  border-bottom: 2px solid var(--hl-border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  padding: 1px 2px;
+  color: inherit;
+}
+
+.plagiarism-highlight:hover {
+  background: var(--hl-bg);
+  box-shadow: 0 0 0 2px var(--hl-border);
+}
+
+.plagiarism-highlight.active {
+  box-shadow: 0 0 0 2px var(--hl-border), 0 2px 8px var(--hl-bg);
+  background: var(--hl-bg);
+}
+
+.plagiarism-highlight-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--hl-solid);
+  background: var(--surface);
+  border: 1px solid var(--hl-border);
+  border-radius: 999px;
+  padding: 0 5px;
+  margin-left: 3px;
+  vertical-align: super;
+  line-height: 1.4;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Sources panel (right side) */
+.plagiarism-sources-panel {
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.plagiarism-source-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.plagiarism-source-card {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.plagiarism-source-card:hover {
+  border-color: var(--src-color);
+  box-shadow: 0 0 0 1px var(--src-color);
+}
+
+.plagiarism-source-card.active {
+  border-color: var(--src-color);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--src-color), 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.plagiarism-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Legend at bottom of sources */
+.plagiarism-legend {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}

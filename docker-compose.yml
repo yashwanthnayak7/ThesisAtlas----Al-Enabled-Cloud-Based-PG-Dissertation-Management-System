@@ -1,0 +1,77 @@
+# ─── ThesisAtlas — Docker Compose ────────────────────────────────────
+# Usage:
+#   docker compose up --build        (dev mode — SQLite, local storage)
+#   docker compose --profile prod up (production — PostgreSQL + Redis)
+#
+# For AWS S3 storage, set environment variables in .env or here:
+#   STORAGE_BACKEND=s3
+#   AWS_ACCESS_KEY_ID=...
+#   AWS_SECRET_ACCESS_KEY=...
+#   S3_BUCKET_NAME=thesisatlas-uploads
+
+services:
+  # ─── FastAPI Backend ───────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: thesisatlas-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:///./thesisatlas.db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - SECRET_KEY=${SECRET_KEY:-thesisatlas-dev-secret-change-in-production}
+      - FRONTEND_URL=http://localhost:3000
+      - UPLOAD_DIR=/app/uploads
+      - STORAGE_BACKEND=${STORAGE_BACKEND:-local}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-thesisatlas-uploads}
+      - S3_PREFIX=${S3_PREFIX:-dissertations/}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # ─── React Frontend (nginx) ───────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: thesisatlas-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ─── Redis (optional, gracefully degrades) ─────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: thesisatlas-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  # ─── PostgreSQL (production profile) ───────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: thesisatlas-db
+    profiles: ["prod"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: thesisatlas
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  redis-data:
+  pg-data:
+
